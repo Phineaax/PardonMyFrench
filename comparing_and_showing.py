@@ -11,6 +11,8 @@ from scipy.spatial import distance_matrix as dm
 from scipy.cluster.hierarchy import linkage, dendrogram, cophenet
 from scipy.spatial.distance import squareform, pdist
 
+from scipy.stats import zscore
+
 import matplotlib.pyplot as plt
 
 import random
@@ -143,6 +145,12 @@ def get_final_results(path, scorers=scoring.available_metrics, n=3, chunk_tokens
     non_sem = [scorer.name for scorer in scorers if "Vec" not  in scorer.name]
     pront(verbose, non_sem)
     results['non_sem_vec'] = {key : np.array([results[ns][key] for ns in non_sem]) for key in chunk_ids}
+
+    #Normalisation des non_sem_vec : 
+    # M_nsv = np.array(list(results['non_sem_vec'].values()), dtype=float)
+    # nsv_normed = zscore(M_nsv, axis=0, ddof=1)
+    # for i, chunk_id in enumerate(results['non_sem_vec']) :
+    #     results["non_sem_vec"][chunk_id] = nsv_normed[i]
 
     pre_distances = {scorer : np.array(list(results[scorer].values())) for scorer in results}
     for scorer in pre_distances : 

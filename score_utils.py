@@ -58,8 +58,8 @@ class Mesure() :
 def longueur_moyenne(lines_chunk:List[str], **kwargs) -> float:
     words = wordify(lines_chunk)
     words_length = list(map(lambda w : len(w), words))
-    
-    return sum(words_length)/len(words_length)
+    avg_w_len = sum(words_length)/len(words_length)
+    return avg_w_len
 longMoy = Mesure("longMoy", longueur_moyenne, "Words mean length")
 
 def syllabe_moyenne(lines_chunk:List[str], language, **kwargs) -> float:
@@ -70,8 +70,8 @@ def syllabe_moyenne(lines_chunk:List[str], language, **kwargs) -> float:
     hyphen = "#$µ"
 
     syll_per_line = list(map(lambda l : dic.inserted(l, hyphen=hyphen).count(hyphen)+1, lines_chunk)) #On compte les syllabes
-    
-    return sum(syll_per_line)/len(lines_chunk)
+    avg_n_syll = sum(syll_per_line)/len(lines_chunk)
+    return avg_n_syll
 syllMoy = Mesure("syllMoy", syllabe_moyenne, "Average syllabes count per line")
 
 def diversite_lexicale_HDD(lines_chunk:List[str], **kwargs) -> float:
